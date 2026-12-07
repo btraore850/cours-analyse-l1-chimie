@@ -31,7 +31,33 @@ article code{background:#edf3f5;padding:2px 4px;border-radius:3px}article hr{bor
 .program-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}.program-info div{background:#eff7f9;border-radius:11px;padding:13px}.program-info strong{font-size:1.22rem;color:#0b3954;display:block}.program-info span{font-size:.82rem;color:#587080}
 article h3{scroll-margin-top:30px}.hours{white-space:nowrap;font-weight:700;text-align:center}.program-table tfoot th,.program-table tfoot td{background:#e7f2f6;font-weight:800}.course-meta{line-height:1.8}.chapter-focus{font-size:.94rem;color:#526c7d}
 @media(max-width:580px){.program-info{grid-template-columns:1fr}.identity img{height:65px;width:65px}article{padding:18px}.chapter-focus{font-size:.9rem}}
-</style></head>
+</style><script>
+/* Actualisation pédagogique : uniquement les pages publiques du cours. */
+(function(){
+"use strict";
+const key="_maj", stamp=String(Date.now()), origin=location.origin, base="/"+"cours-analyse-l1-chimie"+"/";
+const page=new URL(location.href), age=Date.now()-Number(page.searchParams.get(key)||0);
+function fresh(url){const u=new URL(url,location.href);u.searchParams.set(key,String(Date.now()));return u;}
+if(/^https?:$/.test(location.protocol)&&navigator.onLine!==false&&(!page.searchParams.has(key)||age>30000||age<0)){location.replace(fresh(page));}
+const nativeFetch=window.fetch.bind(window);
+window.fetch=function(input,options){
+ const raw=typeof input==="string"||input instanceof URL?input:null;
+ if(raw!==null){const u=new URL(raw,location.href);
+ if(u.origin===origin&&u.pathname.startsWith(base)&&/(?:\/documents-manifest|\/videos|\/audios)\.json$/.test(u.pathname)){
+ u.searchParams.set(key,stamp);return nativeFetch(u,{...options,cache:"no-store"});
+ }}
+ return nativeFetch(input,options);
+};
+function updateLink(event){const a=event.target.closest&&event.target.closest("a[href]");if(!a||navigator.onLine===false)return;const u=new URL(a.href,location.href);
+ if(u.origin!==origin||!u.pathname.startsWith(base)||u.pathname.startsWith(base+"evaluation/")||u.pathname===base+"evaluation")return;
+ if(u.pathname===page.pathname&&u.hash)return;
+ if(u.pathname.endsWith("/")||/\.(?:html|pdf|docx?|pptx?|xlsx?|ods|odt|odp|csv|zip|r|py|tex|ipynb|rmd|qmd)$/i.test(u.pathname))a.href=fresh(u).href;
+}
+document.addEventListener("click",updateLink,true);document.addEventListener("auxclick",updateLink,true);
+window.addEventListener("pageshow",e=>{if(e.persisted&&navigator.onLine!==false)location.replace(fresh(location.href));});
+})();
+</script>
+</head>
 <body><header><div class="container hero"><div class="identity"><img src="https://btraore850.github.io/cours-analyse-l1-hydro/assets/Profil.png" alt="Portrait de l’enseignant M. Bakary TRAORE" width="76" height="76"><p>Université de N’Zérékoré<br>Ressources pédagogiques</p></div><h1>Programme détaillé d’Analyse</h1><p class="subtitle">02-MTH 1102 · Mathématiques 1 · Licence 1 en Chimie · 3 crédits ECTS · 45 heures</p><div class="chip-row"><span class="chip">25 h CM</span><span class="chip">15 h TD</span><span class="chip">5 h TP</span></div></div></header>
 <nav class="topnav" aria-label="Navigation du cours"><div class="container"><a href="index.html">← Accueil</a><a href="programme.html" aria-current="page">Programme</a><a href="polycopie-du-cours/">Polycopié du cours</a><a href="presentation-beamer/">Présentation Beamer</a><a href="td/">TD</a><a href="td-corrige/">TD Corrigé</a><a href="tp/">TP</a><a href="application/">Applications</a><a href="bibliographie/">Bibliographie</a></div></nav>
 <div class="container layout"><aside class="toc"><strong>Sommaire</strong><a href="#intro">Présentation et intérêt du cours</a><a href="#fiche">Fiche d’organisation du module</a><a href="#objectif">Objectif général</a><a href="#competences">Compétences attendues</a><a href="#chapitres">Programme détaillé</a><a href="#calendrier">Calendrier pédagogique</a><a href="#methodes">Méthodes pédagogiques et TP</a><a href="#applications">Applications en chimie</a><a href="#evaluation">Modalités d’évaluation</a><a href="#prerequis">Prérequis et conseils de travail</a><a href="#bibliographie">Bibliographie indicative</a><a href="#ressources">Accès aux ressources pédagogiques</a></aside>
